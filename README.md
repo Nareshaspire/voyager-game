@@ -1,5 +1,7 @@
 # Voyager - 2D HTML5 Canvas Space Game
 
+![Gameplay Video](./agy-sandbox.webm)
+
 Voyager is a browser-based 2D arcade game built with HTML5 Canvas and Vanilla JavaScript. The player pilots a spacecraft to connect the stars of the 12 Zodiac constellations against a countdown timer. The project utilizes Firebase Hosting for deployment and Firebase Firestore for a global leaderboard.
 
 ## Features
