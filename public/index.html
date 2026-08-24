@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyager</title>
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            font-family: monospace;
+        }
+        #game-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+    </style>
+
+    <!-- Firebase SDKs (using compat libraries for v8 syntax compatibility) -->
+    <script defer src="/__/firebase/10.8.0/firebase-app-compat.js"></script>
+    <script defer src="/__/firebase/10.8.0/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Initialize Firebase via Hosting Reserved URL -->
+    <script defer src="/__/firebase/init.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="assets/space-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Game Scripts -->
+    <script defer src="game.js"></script>
+    <script defer src="leaderboard.js"></script>
+</body>
+</html>
