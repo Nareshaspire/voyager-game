@@ -294,8 +294,7 @@
     }
 
     function draw() {
-        ctx.fillStyle = '#050510';
-        ctx.fillRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
 
         if (currentState !== STATES.PLAYING) return;
         

@@ -39,3 +39,84 @@ Voyager is a browser-based 2D arcade game built with HTML5 Canvas and Vanilla Ja
 ### 3. Build-Tool Complexity
 **Issue:** Setting up Webpack or Vite for a single-page Canvas game felt like overkill and bloated the project.
 **Solution:** We utilized the Firebase v8 `compat` SDK libraries directly via the reserved Firebase Hosting URLs (`/__/firebase/...`). This allowed us to keep a pure vanilla HTML/JS stack, drastically simplifying the codebase and deployment process while still giving us full access to Firestore and Auth.
+
+---
+
+## How to build Voyager
+
+The entire course was designed to walk you through the build process for Voyager. But previously, we paused to unpack new information and dissect our decisions. We acted like tour guides.
+
+In this document, on the other hand, we provide straight-to-the-point instructions. We don't introduce concepts or explain our reasoning. We just give you the steps for building the game.
+
+**Note:** In these instructions, we skip the hello worlds and focus on the game. So, we simply use `voyager` as the name for our working folder and Firebase project, instead of `agy-sandbox`.
+
+### Phase 1: Set up in Antigravity
+
+First, you need to set up your development environment in Antigravity.
+
+1. Download(opens in a new tab) and install Antigravity on your computer, if you have not already.
+2. Open Antigravity. 
+3. Sign-in with Google. Acknowledge the terms of service.
+4. Select a theme.
+5. Check the box for the Firebase Plugin.
+6. Press Open Folder and create a new folder: `/voyager`.
+
+### Phase 2: Enable services with Firebase
+
+Next, we need to enable online hosting, a database, and anonymous authentication with Firebase.
+
+1. Open the Firebase console(opens in a new tab) in your browser. Sign up for a trial if you are a new user.
+2. Create a new project called voyager. 
+3. In the left navigation pane, under Database & Storage, select Firestore.
+4. Click Create database. Accept the default edition, database ID, and location. Choose test mode. Then click Create. 
+5. Navigate to Security > Authentication. Click Get started.
+6. On the Sign-in method tab, under Native providers, select Anonymous. Toggle Enable, then click Save.
+7. Navigate to Settings > General. Scroll down to Your apps and select the Web option. Enter Voyager as the name. Select Register app > Continue to console.
+8. Install Firebase CLI(opens in a new tab), if you have not done so already.
+9. In your terminal, navigate to the new `/voyager` folder.
+10. Run the initialize command: `firebase init`
+11. Select Firestore and Hosting (but not App Hosting).
+12. Select Use an existing project.
+13. Return to the Firebase console in your browser. 
+14. Use the navigation pane to go to: Settings > General. The project ID displays on that tab. Copy and paste this into your terminal.
+15. Answer `n` to configuring as a single-page web app and setting up automatic build and deploy with GitHub.
+16. Deploy the default Firebase Hosting code to your voyager project by running the command: `firebase deploy`
+17. Navigate to the Hosting URL to verify that you can deploy using Firebase.
+
+### Phase 3: Orchestrate agents to build the game
+
+Now, you can orchestrate development agents in Antigravity to develop, test, and troubleshoot Voyager. Finally, you will deploy the game using Firebase.
+
+1. In your terminal, navigate to your Downloads folder.
+2. Run this command to download a zipfile, which contains the SKILL.md and prompts, from a secure Cloud Storage bucket: 
+   ```bash
+   curl -O https://storage.googleapis.com/cloud-training/T-LWGA-B/build-voyager.zip
+   ```
+   *If copy-pasting the entire command fails, try typing out `curl -O` in your terminal, then copy-pasting the URL.*
+3. Unzip the package: 
+   ```bash
+   unzip build-voyager.zip
+   ```
+4. Navigate back to your `/voyager` project folder. 
+5. Delete the default Firebase Hosting homepage: 
+   ```bash
+   rm public/index.html
+   ```
+6. Create a new folder for the SKILL.md file:
+   ```bash
+   mkdir -p .agents/skills/orchestration 
+   ```
+7. Place the SKILL.md file:
+   ```bash
+   cd
+   cp Downloads/build-voyager/SKILL.md voyager/.agents/skills/orchestration/SKILL.md
+   ```
+8. Open voyager in Antigravity. Switch to the Agent Manager view. 
+9. Use the prompt in `~/Downloads/resources/agent-a-prompt.md` to prompt Agent A. 
+10. Use the prompt in `~/Downloads/resources/agent-b-prompt.md` to prompt Agent B.
+11. Supervise the agents until they report they have finished their work.
+12. Go to Settings > Customizations > Add MCP and add the DevTools MCP server.
+13. Use the prompt in `~/Downloads/resources/agent-c-prompt.md` to prompt Agent C.
+14. Supervise the agent until it has validated the game and deployed it using Firebase.
+
+After successfully completing these steps, you will have your own functional instance of Voyager. Play it, change it, share it with your friends, and please use the Send feedback button at the top of this page to let us know what was helpful and what needs improvement.
